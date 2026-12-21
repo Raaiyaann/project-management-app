@@ -1,0 +1,54 @@
+# Environment variables (penting: .env sudah ada di project ini)
+.env
+.env.*
+!.env.example
+
+# Go binaries & build outputs
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+/bin/
+/dist/
+/project-management-app
+/main
+
+# Test & coverage
+*.test
+*.out
+coverage.html
+
+# Go workspace & vendor (hapus tanda # jika tidak ingin commit vendor)
+go.work
+go.work.sum
+# vendor/
+
+# Hot reload (Air) & temporary files
+tmp/
+build-errors.log
+
+# Logs
+logs/
+*.log
+
+# Uploaded files / local storage (terkait model CardAttachment)
+uploads/
+storage/
+
+# Local database files
+*.db
+*.sqlite
+*.sqlite3
+
+# IDE & editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
+Desktop.ini

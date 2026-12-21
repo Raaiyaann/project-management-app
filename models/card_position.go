@@ -1,0 +1,14 @@
+package models
+
+import (
+	"uuid"
+
+	"github.com/Raaiyaann/project-management-app/models/types"
+)
+
+type CardPosition struct {
+	InternalID int64           `json:"internal_id" gorm:"primaryKey:autoIncrement"`
+	PublicID   uuid.UUID       `json:"public_id" gorm:"type:uuid;not null"`
+	ListID     int64           `json:"list_internal_id" gorm:"colums:list_internal_id"`
+	CardOrder  types.UUIDArray `json:"card_order" gorm:"type:uuid[]"`
+}
