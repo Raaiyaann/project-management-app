@@ -20,7 +20,8 @@ import (
 type UUIDArray []uuid.UUID // ini mendefinisikan tipe data baru yang bernama "UUIDArray" dapat menampung banyak uuid karena diberikan tipe data slice []uuid.UUID bawaan golang
 
 // interface{} artinya variabel value itu bisa menerima tipe data apa saja
-func (a *UUIDArray) Scan(value interface{}) error { // ini fungsi scan untuk cek uuid dari database itu seperti apa datanya
+// fungsi DB -> Go
+func (a *UUIDArray) Scan(value interface{}) error { // ini fungsi untuk mengecek (scan) data mentah dari DB menjadi UUIDArray
 	// tahap 1 (buat logika untuk cek data yang di pass ke parameter)
 	var str string
 
@@ -56,14 +57,16 @@ func (a *UUIDArray) Scan(value interface{}) error { // ini fungsi scan untuk cek
 // membuat fungsi mengubah value di uuidArray jadi format postgers
 // fungsi ini tidak menggunakan pointer untuk variabelnya, karena kita tidak ingin merubah nilai memori aslinya,
 // fungsi ini hanya membuat nilainya jadi format postgres
+
+// FUNGSI GO -> DB
 func (a UUIDArray) Value() (driver.Value, error) { // return type data driver ini ketentuan dari dbms nya untuk bisa disimpan ke database.
 	// cek apakah sudah ada nilai pada uuidarraynya atau belum
 	if len(a) == 0 {
 		return "{}", nil
 	}
 	postgreFormat := make([]string, 0, len(a))
-	for _, value := range a {
-		postgreFormat = append(postgreFormat, fmt.Sprintf(`"%s"`, value.String()))
+	for _, IDvalue := range a {
+		postgreFormat = append(postgreFormat, fmt.Sprintf(`"%s"`, IDvalue.String()))
 	}
 	return "{" + strings.Join(postgreFormat, ",") + "}", nil
 }
@@ -72,5 +75,6 @@ func (a UUIDArray) Value() (driver.Value, error) { // return type data driver in
 func (UUIDArray) GormDataType() string {
 	return "uuid[]"
 }
-// kapanpun ada field/variabel dengan type data UUIDArray, nanti gormnya akan otomatis memperlakukan datanya sebagai uuid[] di database
+
+// kapanpun ada field/variabel dengan type data UUIDArray, nanti gormnya akan otomatis memperlakukan datanya sebagai uuid[] di database saat automigrate
 // jadi saat buat model dengan tipe data UUIDArray tidak perlu lagi secara explisit definisikas gormnya

@@ -8,7 +8,7 @@ import (
 
 type Board struct {
 	InternalID    int64      `json:"internal_id" db:"internal_id" gorm:"primaryKey;autoIncrement"`
-	PublicID      uuid.UUID  `json:"public_id" db:"internal_id"`
+	PublicID      uuid.UUID  `json:"public_id" db:"public_id"`
 	Title         string     `json:"title" db:"title"`
 	Description   string     `json:"description" db:"description"`
 	OwnerID       int64      `json:"owner_id" db:"owner_id"`
