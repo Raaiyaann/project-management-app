@@ -25,7 +25,6 @@ type Config struct {
 	DBPassword       string
 	DBName           string
 	JWTSecret        string
-	JWTExpireMinutes string
 	JWTRefreshToken  string
 	JWTExpire        string
 }
@@ -46,7 +45,6 @@ func LoadEnv() { // fungsi untuk load data di file .env, ini nanti disimpan ke d
 		DBPassword:       getEnv("DB_PASSWORD", "password"),
 		DBName:           getEnv("DB_NAME", "project-management-app"),
 		JWTSecret:        getEnv("JWT_SECRET", "rahasia"),
-		JWTExpireMinutes: getEnv("JWT_EXPIRY_MINUTES ", "60"),
 		JWTRefreshToken:  getEnv("REFRESH_TOKEN_EXPIRED ", "24h"),
 	}
 }
