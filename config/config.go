@@ -18,15 +18,15 @@ var (
 )
 
 type Config struct {
-	AppPort          string
-	DBHost           string
-	DBPort           string
-	DBUser           string
-	DBPassword       string
-	DBName           string
-	JWTSecret        string
-	JWTRefreshToken  string
-	JWTExpire        string
+	AppPort         string
+	DBHost          string
+	DBPort          string
+	DBUser          string
+	DBPassword      string
+	DBName          string
+	JWTSecret       string
+	JWTRefreshToken string
+	JWTExpire       string
 }
 
 // membuat fungsi untuk membaca file .env agar bisa dimasukan ke variabel "AppConfig" dan bisa diproses
@@ -38,14 +38,15 @@ func LoadEnv() { // fungsi untuk load data di file .env, ini nanti disimpan ke d
 		log.Println("No .env file found")
 	}
 	AppConfig = &Config{
-		AppPort:          getEnv("PORT", "3030"), // jadi kita isi nilai yang sesuai di .env nantinya, "key,  nilaiDefault (kalau misal di .env tidak ada nilainya ditaruh)"
-		DBHost:           getEnv("DB_HOST", "localhost"),
-		DBPort:           getEnv("DB_PORT","5432 "),
-		DBUser:           getEnv("DB_USER", "postgres"),
-		DBPassword:       getEnv("DB_PASSWORD", "password"),
-		DBName:           getEnv("DB_NAME", "project-management-app"),
-		JWTSecret:        getEnv("JWT_SECRET", "rahasia"),
-		JWTRefreshToken:  getEnv("REFRESH_TOKEN_EXPIRED ","24h"),
+		AppPort:         getEnv("PORT", "3030"), // jadi kita isi nilai yang sesuai di .env nantinya, "key,  nilaiDefault (kalau misal di .env tidak ada nilainya ditaruh)"
+		DBHost:          getEnv("DB_HOST", "localhost"),
+		DBPort:          getEnv("DB_PORT", "5432 "),
+		DBUser:          getEnv("DB_USER", "postgres"),
+		DBPassword:      getEnv("DB_PASSWORD", "password"),
+		DBName:          getEnv("DB_NAME", "project-management-app"),
+		JWTSecret:       getEnv("JWT_SECRET", "rahasia"),
+		JWTRefreshToken: getEnv("REFRESH_TOKEN_EXPIRED ", "24h"),
+		JWTExpire:       getEnv("JWT_EXPIRED", "1h"),
 	}
 }
 

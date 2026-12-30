@@ -25,6 +25,31 @@ func (c *UserController) Register(ctx fiber.Ctx) error {
 		return utils.Failure(ctx, fiber.StatusBadRequest, "Failed to register user", err.Error())
 	}
 	var userResponse models.UserResponse
-	_ = copier.Copy(&userResponse, &user) // nanti akan copy dari user ke userResponse
+	_ = copier.Copy(&userResponse, user) // nanti akan copy dari user ke userResponse. user itu tdk perlu lagi &user, karena sudah bertipe data *models.User
 	return utils.Success(ctx, "Register success!", userResponse)
+}
+
+func (c *UserController) Login(ctx fiber.Ctx) error {
+	// membuat struct untuk menerima input dari client (email dan password sj)
+	var body struct {
+		Email    string `json:"email"`
+		Password string `json:"password"`
+	}
+	if err := ctx.Bind().Body(&body); err != nil {
+		return utils.Failure(ctx, fiber.StatusBadRequest, "Invalid request", err.Error())
+	}
+	user, err := c.service.Login(body.Email, body.Password)
+	if err != nil {
+		return utils.Failure(ctx, fiber.StatusUnauthorized, "Login failed", err.Error())
+	}
+	token, _ := utils.GenerateToken(user.InternalID, user.Role, user.Email, user.PublicID)
+	refreshToken, _ := utils.GenerateRefreshToken(user.InternalID)
+
+	var userResponse models.UserResponse
+	_ = copier.Copy(&userResponse, user) // user itu tdk perlu lagi &user, karena sudah bertipe data *models.User
+	return utils.Success(ctx, "Login Successfull!", fiber.Map{
+		"access_token":  token,
+		"refresh_token": refreshToken,
+		"user":          userResponse,
+	})
 }

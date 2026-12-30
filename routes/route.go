@@ -13,26 +13,8 @@ func Setup(app *fiber.App, uc *controllers.UserController) {
 		log.Fatal("Error loading .env file")
 	}
 	app.Post("/v1/auth/register", uc.Register)
+	app.Post("/v1/auth/login", uc.Login)
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 // Saat ada user/Postman mengirim POST /v1/auth/register beserta JSON (misal name, email,
 //   password), ini urutan prosesnya dari awal sampai selesai:
