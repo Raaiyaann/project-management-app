@@ -40,12 +40,12 @@ func LoadEnv() { // fungsi untuk load data di file .env, ini nanti disimpan ke d
 	AppConfig = &Config{
 		AppPort:          getEnv("PORT", "3030"), // jadi kita isi nilai yang sesuai di .env nantinya, "key,  nilaiDefault (kalau misal di .env tidak ada nilainya ditaruh)"
 		DBHost:           getEnv("DB_HOST", "localhost"),
-		DBPort:           getEnv("DB_PORT", "5432 "),
+		DBPort:           getEnv("DB_PORT","5432 "),
 		DBUser:           getEnv("DB_USER", "postgres"),
 		DBPassword:       getEnv("DB_PASSWORD", "password"),
 		DBName:           getEnv("DB_NAME", "project-management-app"),
 		JWTSecret:        getEnv("JWT_SECRET", "rahasia"),
-		JWTRefreshToken:  getEnv("REFRESH_TOKEN_EXPIRED ", "24h"),
+		JWTRefreshToken:  getEnv("REFRESH_TOKEN_EXPIRED ","24h"),
 	}
 }
 
@@ -63,7 +63,7 @@ func ConnectDB() {
 	cfg := AppConfig // mengambil konfigurasi yang sudah di load dari loadEnv()
 
 	// data source name
-	dsn := fmt.Sprintf("host=%s port=%s user=%s password= %s dbname=%s sslmode=disable", cfg.DBHost, cfg.DBPort, cfg.DBUser, cfg.DBPassword, cfg.DBName)
+	dsn := fmt.Sprintf("host=%s port=%s user=%s password=%s dbname=%s sslmode=disable", cfg.DBHost, cfg.DBPort, cfg.DBUser, cfg.DBPassword, cfg.DBName)
 
 	// open connection ke database (menggunakan fungsi gorm)
 	db, err := gorm.Open(postgres.Open(dsn), &gorm.Config{}) // fungsi ini mengembalikan 2 nilai
