@@ -5,6 +5,7 @@ import (
 	"github.com/Raaiyaann/project-management-app/services"
 	"github.com/Raaiyaann/project-management-app/utils"
 	"github.com/gofiber/fiber/v3"
+	"github.com/jinzhu/copier"
 )
 
 type UserController struct {
@@ -23,5 +24,7 @@ func (c *UserController) Register(ctx fiber.Ctx) error {
 	if err := c.service.Register(user); err != nil {
 		return utils.Failure(ctx, fiber.StatusBadRequest, "Failed to register user", err.Error())
 	}
-	return utils.Success(ctx, "Register success!", user)
+	var userResponse models.UserResponse
+	_ = copier.Copy(&userResponse, &user) // nanti akan copy dari user ke userResponse
+	return utils.Success(ctx, "Register success!", userResponse)
 }
